@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: fidelity-restaurant
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_RESTAURANT_NAME
+        value: Dar El Medina
+      - key: SEED_ADMIN_USERNAME
+        value: admin
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_CAISSIER_USERNAME
+        value: caisse
+      - key: SEED_CAISSIER_PASSWORD
+        sync: false
